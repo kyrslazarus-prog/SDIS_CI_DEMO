@@ -67,3 +67,35 @@ canvas{
     width:220px;
     flex-shrink:0;
 }
+
+#actionsPicto{
+
+    margin-top:20px;
+
+    padding-top:15px;
+}
+
+#pictoSelectionne{
+
+    margin-bottom:15px;
+
+    text-align:center;
+
+    font-weight:bold;
+
+    font-size:20px;
+}
+
+.actions-picto{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+}
+
+.actions-picto button{
+
+    width:100%;
+}

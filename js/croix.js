@@ -217,6 +217,11 @@ canvas.addEventListener(
     "click",
     placerPictogramme
 );
+
+canvas.addEventListener(
+    "click",
+    selectionnerPictogrammeCroix
+);
 /************************************************************
  * Priorite
  ************************************************************/
@@ -398,12 +403,61 @@ function terminerInterventionCourante(){
         "../index.html";
 }
 
+document
+    .getElementById(
+        "btnDeplacerPicto"
+    )
+    .addEventListener(
+        "click",
+        () => {
+
+            modePicto =
+                "deplacement";
+
+        }
+    );
+document
+    .getElementById(
+        "btnSupprimerPicto"
+    )
+    .addEventListener(
+        "click",
+        supprimerPictogrammeActif
+    );
+
+document
+    .getElementById(
+        "btnAnnulerPicto"
+    )
+    .addEventListener(
+        "click",
+        annulerSelectionPicto
+    );
+
+document
+    .getElementById(
+        "btnDecrirePicto"
+    )
+    .addEventListener(
+        "click",
+        decrirePictogramme
+    );
+
+function annulerSelectionPicto(){
+
+    pictogrammeActif = null;
+
+    modePicto = null;
+
+    document.getElementById(
+        "actionsPicto"
+    ).style.display =
+        "none";
+
+    redessinerCroix();
+
+}
 function placerPictogramme(e){
-
-    if(!pictogrammeSelectionne){
-
-        return;
-    }
 
     const pos =
         getCanvasPosition(
@@ -411,45 +465,83 @@ function placerPictogramme(e){
             e
         );
 
-    console.log("intervention :", intervention);
+    // ==============================
+    // MODE DEPLACEMENT
+    // ==============================
 
-    if(!intervention.pictogrammes){
+    if(
+        modePicto === "deplacement"
+        &&
+        pictogrammeActif
+    ){
 
-        console.log(
-            "Création du tableau pictogrammes"
-        );
+        pictogrammeActif.x =
+            pos.x;
 
-        intervention.pictogrammes = [];
+        pictogrammeActif.y =
+            pos.y;
+
+        sauvegarderIntervention();
+
+        redessinerCroix();
+
+        modePicto = null;
+
+        pictogrammeActif = null;
+
+        document.getElementById(
+            "actionsPicto"
+        ).style.display =
+            "none";
+
+        return;
     }
 
-    //intervention.pictogrammes.push({
+    // ==============================
+    // AJOUT D'UN NOUVEAU PICTOGRAMME
+    // ==============================
 
-    //    code:
-    //        pictogrammeSelectionne.code,
+    if(
+        !pictogrammePaletteSelectionne
+    ){
+        return;
+    }
 
-    //    icone:
-    //        pictogrammeSelectionne.icone,
+    if(
+        !intervention.pictogrammes
+    ){
 
-    //    x: pos.x,
+        intervention.pictogrammes = [];
 
-    //    y: pos.y
+    }
 
-    //});
     const pictogramme = {
 
         code:
-            pictogrammeSelectionne.code,
+            pictogrammePaletteSelectionne.code,
 
         icone:
-            pictogrammeSelectionne.icone,
+            pictogrammePaletteSelectionne.icone,
+
+        libelle:
+            pictogrammePaletteSelectionne.libelle,
+
+        descriptible:
+            pictogrammePaletteSelectionne.descriptible,
+
+        description: 
+            "",
 
         x: pos.x,
 
         y: pos.y
 
     };
+
+    // Cas particulier du R+X
+
     if(
-        pictogrammeSelectionne.code
+        pictogrammePaletteSelectionne.code
         === "R+X"
     ){
 
@@ -459,50 +551,232 @@ function placerPictogramme(e){
             );
 
     }
+
     intervention.pictogrammes.push(
         pictogramme
     );
 
-
     sauvegarderIntervention();
-    dessinerCroix();
-    afficherPictogrammesCroix();
-}
 
+    redessinerCroix();
+
+    // Désélection de la palette
+    pictogrammePaletteSelectionne =
+        null;
+
+    document
+        .querySelectorAll(".picto")
+        .forEach(x => {
+
+            x.classList.remove(
+                "selectionne"
+            );
+
+        });
+
+}
 function afficherPictogrammesCroix(){
 
     if(!intervention.pictogrammes){
         return;
     }
 
-    ctx.font =
-        "22px Arial";
-
     intervention.pictogrammes.forEach(p => {
 
-        let texte =
-            p.icone;
+        ctx.globalAlpha = 1;
 
+        // Gestion spéciale du R+X
         if(
             p.code === "R+X"
             &&
             p.valeur
         ){
 
-            texte +=
-                " " +
-                p.valeur;
+            ctx.font = "22px Arial";
+            ctx.fillText(
+                p.icone + " " + p.valeur,
+                p.x,
+                p.y
+            );
 
+            return;
         }
 
+        // Pictogrammes standards
+
+        p.taille = 48;
+        p.Codetaille = p.taille/4;
+
+        ctx.fillStyle = "#000000";
+        ctx.font =
+            `${p.taille}px Arial`;
+
         ctx.fillText(
-            texte,
+            p.icone,
             p.x,
             p.y
         );
 
+        ctx.textAlign = "center";
+
+        ctx.font =
+            `${p.Codetaille}px Arial`;
+        ctx.fillStyle = "#000000";
+        ctx.fillText(
+            p.code,
+            p.x + 36,
+            p.y + 22
+        );
+
+        ctx.textAlign = "start";
+
     });
 
+}
+function redessinerCroix(){
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    dessinerCroix();
+
+    // Halo D'ABORD
+    if(pictogrammeActif){
+
+        ctx.beginPath();
+
+        ctx.arc(
+            pictogrammeActif.x + 32,
+            pictogrammeActif.y - 10,
+            40,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.save();
+        ctx.fillStyle =
+            "rgba(0,102,255,0.10)";
+
+        ctx.fill();
+        ctx.restore();
+
+        ctx.strokeStyle =
+            "#0066ff";
+
+        ctx.lineWidth = 3;
+
+        ctx.stroke();
+    }
+
+    // Pictogrammes ENSUITE
+
+    afficherPictogrammesCroix();
+
+}
+
+function selectionnerPictogrammeCroix(e){
+    if(
+        pictogrammePaletteSelectionne
+    ){
+        return;
+    }
+    const pos =
+        getCanvasPosition(
+            canvas,
+            e
+        );
+
+    const picto =
+        trouverPictogramme(
+            pos.x,
+            pos.y
+        );
+
+    if(!picto){
+        return;
+    }
+
+    pictogrammeActif =
+        picto;
+
+    document.getElementById(
+        "pictoSelectionne"
+    ).innerHTML = `
+
+        <strong>
+
+            ${picto.icone}
+            ${picto.code}
+
+        </strong>
+
+        <br>
+
+        <small>
+
+            ${picto.libelle}
+
+        </small>
+
+        <br>
+
+        ${picto.description || ""}
+
+    `;
+
+    document.getElementById(
+        "actionsPicto"
+    ).style.display =
+        "block";
+
+    document
+        .getElementById(
+            "btnDecrirePicto"
+        )
+        .style.display =
+
+        picto.descriptible
+            ? "block"
+            : "none";
+
+    redessinerCroix();
+
+}
+function supprimerPictogrammeActif(){
+
+    if(!pictogrammeActif){
+    return;
+    }
+
+    if(
+     !confirm(
+        `Supprimer ${pictogrammeActif.code} ?`
+    )
+    ){
+        return;
+    }
+
+    intervention.pictogrammes =
+    intervention.pictogrammes.filter(
+        p => p !== pictogrammeActif
+        );
+
+    sauvegarderIntervention();
+
+    redessinerCroix();
+
+    pictogrammeActif = null;
+
+    modePicto = null;
+
+    document.getElementById(
+        "actionsPicto"
+        ).style.display =
+        "none";
 }
 
 afficherPictogrammes();
