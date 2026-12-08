@@ -1,30 +1,52 @@
 let pictogrammeSelectionne = null;
+let pictogrammePaletteSelectionne = null;
+let pictogrammeActif = null; 
+let modePicto = null;
+
+/*
+null
+deplacement
+description
+*/
+
 
 const PICTOGRAMMES = {
+
     commun: [
 
         {
-            code: "VIC",
-            icone: "👤",
-            libelle: "Victime"
+            code: "SAU",
+            icone: "🛟",
+            libelle: "Sauvetage",
+            descriptible: true
         },
 
         {
-            code: "ACC",
-            icone: "🚪",
-            libelle: "Accès"
+            code: "SEC",
+            icone: "⚠️",
+            libelle: "Zone à sécuriser",
+            descriptible: true
         },
 
         {
             code: "ELE",
             icone: "⚡",
-            libelle: "Danger électrique"
+            libelle: "Danger électrique",
+            descriptible: true
+        },
+
+        {
+            code: "DAN",
+            icone: "⛔",
+            libelle: "Danger intervenants",
+            descriptible: true
         },
 
         {
             code: "R+X",
             icone: "🏢",
-            libelle: "Niveau"
+            libelle: "Niveau",
+            descriptible: false
         }
 
     ],
@@ -34,19 +56,22 @@ const PICTOGRAMMES = {
         {
             code: "FEU",
             icone: "🔥",
-            libelle: "Foyer principal"
+            libelle: "Foyer principal",
+            descriptible: true
         },
 
         {
             code: "FUM",
             icone: "💨",
-            libelle: "Fumées"
+            libelle: "Fumées",
+            descriptible: true
         },
 
         {
             code: "DEV",
-            icone: "💥",
-            libelle: "Développement"
+            icone: "↗️",
+            libelle: "Développement",
+            descriptible: true
         }
 
     ],
@@ -56,29 +81,15 @@ const PICTOGRAMMES = {
         {
             code: "EAU",
             icone: "💧",
-            libelle: "Présence d'eau"
+            libelle: "Présence d'eau",
+            descriptible: true
         },
 
         {
-            code: "PROP",
-            icone: "🌊",
-            libelle: "Propagation"
-        }
-
-    ],
-
-    sauvetage: [
-
-        {
-            code: "VIC",
-            icone: "👤",
-            libelle: "Victime"
-        },
-
-        {
-            code: "SAUV",
-            icone: "🛟",
-            libelle: "Sauvetage"
+            code: "DEV",
+            icone: "↗️",
+            libelle: "Développement",
+            descriptible: true
         }
 
     ]
@@ -177,11 +188,70 @@ function selectionnerPictogramme(
         "selectionne"
     );
 
-    pictogrammeSelectionne =
+    pictogrammePaletteSelectionne =
         picto;
 
     console.log(
         "Sélection :",
         picto.code
     );
+}
+
+function trouverPictogramme(x, y){
+
+    if(
+        !intervention.pictogrammes
+        ||
+        intervention.pictogrammes.length === 0
+    ){
+        return null;
+    }
+
+    return intervention.pictogrammes.find(p => {
+
+        const dx =
+            x - p.x;
+
+        const dy =
+            y - p.y;
+
+        const distance =
+            Math.sqrt(
+                dx * dx +
+                dy * dy
+            );
+
+        return distance < 40;
+
+    });
+
+}
+function decrirePictogramme(){
+
+    if(
+        !pictogrammeActif
+    ){
+        return;
+    }
+
+    const description =
+        prompt(
+
+            "Description :",
+
+            pictogrammeActif.description || ""
+
+        );
+
+    if(
+        description === null
+    ){
+        return;
+    }
+
+    pictogrammeActif.description =
+        description;
+
+    sauvegarderIntervention();
+
 }
