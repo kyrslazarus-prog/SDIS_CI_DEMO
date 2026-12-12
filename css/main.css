@@ -332,3 +332,245 @@ canvas {
 
     background:#dcecff !important;
 }
+
+messages-operationnels{
+
+    border:1px solid #999;
+
+    margin-bottom:15px;
+
+    background:#fff;
+}
+
+.titre-message{
+
+    background:#c8102e;
+
+    color:white;
+
+    font-weight:bold;
+
+    padding:6px 10px;
+}
+
+.ligne-message{
+
+    display:flex;
+
+    border-top:1px solid #ccc;
+
+    min-height:40px;
+}
+
+.libelle{
+
+    width:140px;
+
+    font-weight:bold;
+
+    padding:8px;
+
+    background:#f5f5f5;
+
+    border-right:1px solid #ccc;
+}
+
+.contenu{
+
+    flex:1;
+
+    padding:8px;
+}
+
+.contenu label{
+
+    margin-right:20px;
+}
+
+.aide-message{
+
+    margin-left:10px;
+
+    color:#666;
+
+    font-size:0.9em;
+}
+
+.ligne-message{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-top:8px;
+}
+
+.ligne-message label{
+
+    width:100px;
+
+    font-weight:bold;
+}
+
+.ligne-message input{
+
+    flex:1;
+}
+.ligne-evaluation{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-top:8px;
+}
+
+.ligne-evaluation label{
+
+    width:100px;
+
+    font-weight:bold;
+}
+
+.renseignement{
+
+    margin-top:10px;
+
+    font-size:0.9em;
+
+    color:#666;
+
+    font-style:italic;
+}
+.types-intervention{
+
+    display:flex;
+
+    gap:20px;
+
+    justify-content:center;
+
+    margin:30px 0;
+
+    flex-wrap:wrap;
+}
+
+.btn-type{
+
+    width:180px;
+
+    height:120px;
+
+    border:none;
+
+    border-radius:10px;
+
+    font-size:24px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    box-shadow:0 2px 5px rgba(0,0,0,0.2);
+}
+
+.btn-feu{
+
+    background:#c62828;
+
+    color:white;
+}
+
+.btn-inondation{
+
+    background:#1565c0;
+
+    color:white;
+}
+
+.btn-technique{
+
+    background:#f9a825;
+
+    color:black;
+}
+
+.btn-type:hover{
+
+    transform:scale(1.05);
+}
+
+.entete-intervention{
+
+    text-align:center;
+
+    margin-bottom:20px;
+}
+
+.titre-page{
+
+    margin-bottom:5px;
+}
+
+.sous-titre-page{
+
+    color:#c8102e;
+
+    font-weight:bold;
+
+    text-transform:uppercase;
+
+    font-size:2rem;
+
+    margin-top:0;
+}
+.conduite-intervention{
+
+    border:1px solid #999;
+
+    margin-bottom:15px;
+
+    background:#fff;
+}
+
+.contenu-conduite{
+
+    padding:10px 15px;
+
+    background:#f3ebcc;
+
+    font-size:1.2em;
+}
+
+.actions .btn{
+
+    background:#c8102e;
+
+    color:white;
+
+    border:none;
+}
+
+.actions .btn:hover{
+
+    background:#a10d25;
+}
+.btn-terminer{
+
+    background:#2e7d32;
+
+    color:white;
+
+    border:none;
+
+    font-weight:bold;
+}
+
+.btn-terminer:hover{
+
+    background:#1b5e20;
+}

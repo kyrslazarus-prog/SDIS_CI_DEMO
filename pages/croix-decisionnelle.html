@@ -15,7 +15,17 @@
 <script src="../js/session.js"></script>
 <div class="container">
 
-    <h1>Croix décisionnelle</h1>
+    <div class="entete-intervention">
+        <h1 class="titre-page">
+            Croix décisionnelle
+        </h1>
+
+        <h2
+            id="typeIntervention"
+            class="sous-titre-page">
+        </h2>
+    </div> 
+
     <div
         id="modeManagement"
         style="display:none;">
@@ -24,9 +34,103 @@
 
     </div> 
 
-    <h2 id="typeIntervention"></h2>
-    <div class="pense-bete">
-        Apprécier → Sécuriser → Sauver → Tenir → Protéger → Maîtriser
+    <div class="messages-operationnels">
+
+        <div class="titre-message">
+
+            1. Messages opérationnels
+
+        </div>
+
+        <div class="ligne-message">
+
+            <span class="libelle">
+                Ambiance :
+            </span>
+
+            <span class="contenu">
+
+                par radio dans les 5 minutes après l'arrivée sur site du CI.
+
+                Structure du message :
+
+                <strong>
+                    Je suis / Je vois / Je demande
+                </strong>
+
+            </span>
+
+        </div>
+
+        <div class="ligne-message">
+
+            <span class="libelle">
+                Évaluation :
+            </span>
+
+            <span class="contenu">
+
+                <label>
+                    <input
+                        type="radio"
+                        name="evaluation"
+                        value="controle">
+
+                    Situation sous contrôle
+                </label>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="evaluation"
+                        value="reconnaissance">
+
+                    Reconnaissance en cours
+                </label>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="evaluation"
+                        value="nonControle">
+
+                    Situation non contrôlée
+                </label>
+
+            </span>
+
+        </div>
+
+        <div class="ligne-message">
+
+            <span class="libelle">
+                Renseignement :
+            </span>
+
+            <span class="contenu">
+
+                au moins toutes les heures
+                ou après chaque rapport
+
+            </span>
+
+        </div>
+
+    </div>
+    <div class="conduite-intervention">
+
+        <div class="titre-message">
+
+            2. Conduite de l'intervention
+
+        </div>
+
+        <div class="contenu-conduite">
+
+            Apprécier → Sécuriser → Sauver → Tenir → Protéger → Maîtriser
+
+        </div>
+
     </div>
 
     <div class="zone-travail">
@@ -43,9 +147,21 @@
         </div>
         <div class="palette-pictogrammes">
 
-            <h3>Pictogrammes</h3>
+            <h3>Problèmes partiels</h3>
 
             <div id="listePictogrammes"></div>
+
+            <hr>
+
+            <h3>Missions</h3>
+
+            <button id="btnAjouterMission">
+
+                ➕ Nouvelle mission
+
+            </button>
+
+            <!-- PANNEAU PROBLEME -->
 
             <div id="actionsPicto"
                 style="display:none;">
@@ -53,16 +169,22 @@
                 <hr>
 
                 <h3>
-                    Pictogramme sélectionné
+                    Problème sélectionné
                 </h3>
 
                 <div id="pictoSelectionne">
 
-                    Aucun pictogramme sélectionné
+                    Aucun problème sélectionné
 
                 </div>
 
                 <div class="actions-picto">
+
+                    <button id="btnDecrirePicto">
+
+                        Décrire
+
+                    </button>
 
                     <button id="btnDeplacerPicto">
 
@@ -75,12 +197,7 @@
                         Supprimer
 
                     </button>
-                    <button
-                        id="btnDecrirePicto">
 
-                        Décrire
-
-                    </button>
                     <button id="btnAnnulerPicto">
 
                         Annuler
@@ -90,9 +207,67 @@
                 </div>
 
             </div>
-        </div>
-    </div>
 
+            <!-- PANNEAU MISSION -->
+
+            <div id="actionsMission"
+                style="display:none;">
+
+                <hr>
+
+                <h3>
+                    Mission sélectionnée
+                </h3>
+
+                <div id="missionSelectionnee">
+
+                    Aucune mission sélectionnée
+
+                </div>
+
+                <div class="actions-mission">
+
+                    <button
+                        id="btnChangerStatutMission">
+
+                        Changer statut
+
+                    </button>
+
+                    <button
+                        id="btnModifierMission">
+
+                        Modifier
+
+                    </button>
+
+                    <button
+                        id="btnDeplacerMission">
+
+                        Déplacer
+
+                    </button>
+
+                    <button
+                        id="btnSupprimerMission">
+
+                        Supprimer
+
+                    </button>
+
+                    <button
+                        id="btnAnnulerMission">
+
+                        Annuler
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+<   </div>
     <div class="actions">
         <a
             class="btn"
@@ -134,14 +309,6 @@
 
     </div>
     <br>
-
-    <!--
-    <a class="btn"
-       href="constatations.html">
-       constatations
-    </a>
-    -->
-
 </div>
 
 <script src="../js/intervention.js"></script>

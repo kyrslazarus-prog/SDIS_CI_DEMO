@@ -1,6 +1,7 @@
 let pictogrammeSelectionne = null;
 let pictogrammePaletteSelectionne = null;
 let pictogrammeActif = null; 
+let missionActive = null;
 let modePicto = null;
 
 /*
@@ -253,5 +254,30 @@ function decrirePictogramme(){
         description;
 
     sauvegarderIntervention();
+
+}
+function trouverMission(x,y){
+
+    if(
+        !intervention.missions
+    ){
+        return null;
+    }
+
+    return intervention.missions.find(
+
+        mission =>
+
+            x >= mission.x
+            &&
+            x <= mission.x + 70
+
+            &&
+
+            y >= mission.y
+            &&
+            y <= mission.y + 24
+
+    );
 
 }

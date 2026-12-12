@@ -86,6 +86,7 @@ canvas{
     font-size:20px;
 }
 
+.actions-mission,
 .actions-picto{
 
     display:flex;
@@ -95,6 +96,7 @@ canvas{
     gap:10px;
 }
 
+.actions-mission button,
 .actions-picto button{
 
     width:100%;
