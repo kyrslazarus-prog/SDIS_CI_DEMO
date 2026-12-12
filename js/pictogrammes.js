@@ -2,6 +2,7 @@ let pictogrammeSelectionne = null;
 let pictogrammePaletteSelectionne = null;
 let pictogrammeActif = null; 
 let missionActive = null;
+let modeMission = null;
 let modePicto = null;
 
 /*
