@@ -21,33 +21,67 @@ let intervention = {
 
 function creerNouvelleIntervention(type){
     return {
-        numero: prochainNumeroIntervention(),
-        dateOuverture: new Date().toISOString(),
-        statut: "enCours",
-        type: type,
+
+        numero:
+            prochainNumeroIntervention(),
+
+        dateOuverture:
+            new Date().toISOString(),
+
+        statut:
+            "enCours",
+
+        type:
+            type,
+
+        pictogrammes: [],
+
+        missions: [],
+
         priorites: {
+
             nord: "?",
             est: "?",
             sud: "?",
             ouest: "?"
+
         },
-        croquis: ""
+
+        croquis: "",
+
+        messages: {
+
+            jeSuis: "",
+            jeVois: "",
+            jeDemande: "",
+
+            evaluation: ""
+
+        }
+
     };
 }
 function chargerIntervention()
 {
-
-    const numero = parseInt(getInterventionActive());
-    const interventions = chargerInterventions();
-
-    if(!intervention.pictogrammes){
-        intervention.pictogrammes = [];
-    }
-
-    intervention = interventions.find(
-            x =>  Number(x.numero) === Number(numero)
+    const numero =
+        parseInt(
+            getInterventionActive()
         );
-    
+
+    const interventions =
+        chargerInterventions();
+
+    intervention =
+        interventions.find(
+
+            x =>
+
+                Number(x.numero)
+                ===
+                Number(numero)
+
+        );
+
     if(!intervention){
 
         alert(
@@ -56,6 +90,23 @@ function chargerIntervention()
 
         return;
     }
+
+    if(!intervention.pictogrammes){
+
+        intervention.pictogrammes = [];
+
+    }
+
+    if(!intervention.missions){
+
+        intervention.missions = [];
+
+    }
+    console.log(
+        "missions :",
+        intervention.missions
+    );
+
 }
 function sauvegarderIntervention(){
 
@@ -74,20 +125,41 @@ function sauvegarderIntervention(){
 
     sauvegarderInterventions(interventions);
 }
-function creerIntervention(){
+function creerIntervention(type){
 
-    const type = document.getElementById("typeIntervention").value;
-    const nouvelle = creerNouvelleIntervention(type);
-    const interventions = chargerInterventions();
+    const nouvelle =
+        creerNouvelleIntervention(
+            type
+        );
 
-    interventions.push(nouvelle);
+    const interventions =
+        chargerInterventions();
 
-    console.log("Type choisi = ",type);
-    console.log("Intervention avant sauvegarde = ",nouvelle);
+    interventions.push(
+        nouvelle
+    );
 
-    sauvegarderInterventions(interventions);
-    setInterventionActive(nouvelle.numero);
-    window.location.href = "croix-decisionnelle.html";
+    console.log(
+        "Type choisi = ",
+        type
+    );
+
+    console.log(
+        "Intervention avant sauvegarde = ",
+        nouvelle
+    );
+
+    sauvegarderInterventions(
+        interventions
+    );
+
+    setInterventionActive(
+        nouvelle.numero
+    );
+
+    window.location.href =
+        "croix-decisionnelle.html";
+
 }
 function reprendreIntervention(numero)
 {

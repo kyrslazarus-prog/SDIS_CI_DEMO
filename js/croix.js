@@ -21,14 +21,68 @@ if(intervention.statut === "terminee"){
  * TYPE D'INTERVENTION
  ************************************************************/
 const titreType =
-    document.getElementById("typeIntervention");
+    document.getElementById(
+        "typeIntervention"
+    );
 
-if (titreType) {
+if(titreType){
+    const typesAffichage = {
+
+        feu:
+            "🔥 FEU",
+
+        inondation:
+            "💧 INONDATION",
+
+        technique:
+            "⚙️ TECHNIQUE"
+
+    };
+
     titreType.textContent =
-        intervention.type || "Non défini";
+
+        typesAffichage[
+            intervention.type
+        ]
+
+        ||
+
+        intervention.type
+
+        ||
+
+        "Non défini";
+
 }
 
 
+console.log(
+    titreType
+);
+
+/************************************************************
+ * MISSION
+ ************************************************************/
+let missionEnCreation = null;
+
+const COULEURS_MISSION = {
+
+    ordonne : "#3498db",
+
+    encours : "#f1c40f",
+
+    termine : "#27ae60"
+
+};
+
+document
+    .getElementById(
+        "btnAjouterMission"
+    )
+    .addEventListener(
+        "click",
+        creerMission
+    );
 
 /************************************************************
  * CANVAS
@@ -175,7 +229,6 @@ canvas.addEventListener(
         );
     }
 );
-
 canvas.addEventListener(
     "mousemove",
     (e) => {
@@ -194,7 +247,6 @@ canvas.addEventListener(
         ctx.stroke();
     }
 );
-
 canvas.addEventListener(
     "mouseup",
     () => {
@@ -204,7 +256,6 @@ canvas.addEventListener(
         sauvegarderCroquis();
     }
 );
-
 canvas.addEventListener(
     "mouseleave",
     () => {
@@ -212,12 +263,10 @@ canvas.addEventListener(
         dessin = false;
     }
 );
-
 canvas.addEventListener(
     "click",
     placerPictogramme
 );
-
 canvas.addEventListener(
     "click",
     selectionnerPictogrammeCroix
@@ -405,6 +454,14 @@ function terminerInterventionCourante(){
 
 document
     .getElementById(
+        "btnChangerStatutMission"
+    )
+    .addEventListener(
+        "click",
+        changerStatutMission
+    );
+document
+    .getElementById(
         "btnDeplacerPicto"
     )
     .addEventListener(
@@ -442,6 +499,51 @@ document
         "click",
         decrirePictogramme
     );
+document
+    .getElementById(
+        "btnChangerStatutMission"
+    )
+    .addEventListener(
+        "click",
+        changerStatutMission
+    );
+
+document
+    .getElementById(
+        "btnModifierMission"
+    )
+    .addEventListener(
+        "click",
+        modifierMission
+    );
+
+document
+    .getElementById(
+        "btnDeplacerMission"
+    )
+    .addEventListener(
+        "click",
+        deplacerMission
+    );
+
+document
+    .getElementById(
+        "btnSupprimerMission"
+    )
+    .addEventListener(
+        "click",
+        supprimerMission
+    );
+
+document
+    .getElementById(
+        "btnAnnulerMission"
+    )
+    .addEventListener(
+        "click",
+        annulerMission
+    );
+
 
 function annulerSelectionPicto(){
 
@@ -459,6 +561,62 @@ function annulerSelectionPicto(){
 }
 function placerPictogramme(e){
 
+    if(missionEnCreation){
+
+        const pos =
+            getCanvasPosition(
+                canvas,
+                e
+            );
+
+        missionEnCreation.x =
+            pos.x;
+
+        missionEnCreation.y =
+            pos.y;
+
+        intervention.missions.push(
+            missionEnCreation
+        );
+
+        missionEnCreation =
+            null;
+
+        sauvegarderIntervention();
+
+        redessinerCroix();
+
+        return;
+    }
+    if(
+        modeMission === "deplacement"
+        &&
+        missionActive
+    ){
+
+        const pos =
+            getCanvasPosition(
+                canvas,
+                e
+            );
+
+        missionActive.x =
+            pos.x;
+
+        missionActive.y =
+            pos.y;
+
+        modeMission =
+            null;
+
+        sauvegarderIntervention();
+
+        afficherMissionSelectionnee();
+
+        redessinerCroix();
+
+        return;
+    }
     const pos =
         getCanvasPosition(
             canvas,
@@ -672,23 +830,90 @@ function redessinerCroix(){
         ctx.stroke();
     }
 
+    if(missionActive){
+
+        ctx.strokeStyle =
+            "#0066ff";
+
+        ctx.lineWidth =
+            3;
+
+        ctx.strokeRect(
+
+            missionActive.x - 2,
+
+            missionActive.y - 2,
+
+            74,
+
+            28
+
+        );
+
+    }
     // Pictogrammes ENSUITE
 
     afficherPictogrammesCroix();
+    afficherMissions();
 
 }
 
 function selectionnerPictogrammeCroix(e){
-    if(
-        pictogrammePaletteSelectionne
-    ){
-        return;
-    }
+
     const pos =
         getCanvasPosition(
             canvas,
             e
         );
+
+    // ==============================
+    // RECHERCHE D'UNE MISSION
+    // ==============================
+
+    const mission =
+        trouverMission(
+            pos.x,
+            pos.y
+        );
+
+    if(mission){
+
+        missionActive =
+            mission;
+
+        pictogrammeActif =
+            null;
+
+        document.getElementById(
+            "actionsMission"
+        ).style.display =
+            "block";
+
+        document.getElementById(
+            "actionsPicto"
+        ).style.display =
+            "none";
+
+        afficherMissionSelectionnee();
+
+        redessinerCroix();
+
+        return;
+    }
+
+    // ==============================
+    // SI ON PLACE UN PICTOGRAMME
+    // ==============================
+
+    if(
+        pictogrammePaletteSelectionne
+    ){
+        return;
+    }
+
+    // ==============================
+    // RECHERCHE D'UN PROBLÈME
+    // ==============================
 
     const picto =
         trouverPictogramme(
@@ -697,11 +922,30 @@ function selectionnerPictogrammeCroix(e){
         );
 
     if(!picto){
+
+        pictogrammeActif = null;
+        missionActive = null;
+
+        document.getElementById(
+            "actionsPicto"
+        ).style.display =
+            "none";
+
+        document.getElementById(
+            "actionsMission"
+        ).style.display =
+            "none";
+
+        redessinerCroix();
+
         return;
     }
 
     pictogrammeActif =
         picto;
+
+    missionActive =
+        null;
 
     document.getElementById(
         "pictoSelectionne"
@@ -733,11 +977,14 @@ function selectionnerPictogrammeCroix(e){
     ).style.display =
         "block";
 
-    document
-        .getElementById(
-            "btnDecrirePicto"
-        )
-        .style.display =
+    document.getElementById(
+        "actionsMission"
+    ).style.display =
+        "none";
+
+    document.getElementById(
+        "btnDecrirePicto"
+    ).style.display =
 
         picto.descriptible
             ? "block"
@@ -778,7 +1025,276 @@ function supprimerPictogrammeActif(){
         ).style.display =
         "none";
 }
+function creerMission(){
 
+    const libelle =
+        prompt(
+            "Mission :"
+        );
+
+    if(
+        !libelle
+    ){
+        return;
+    }
+
+    missionEnCreation = {
+
+        type: "mission",
+
+        libelle: libelle,
+
+        statut: "ordonne"
+
+    };
+
+    alert(
+        "Cliquez dans la croix pour placer la mission."
+    );
+
+}
+function dessinerMission(m){
+
+    const largeur = 70;
+
+    const hauteur = 24;
+
+    const couleur =
+
+        COULEURS_MISSION[
+            m.statut
+        ]
+
+        || "#95a5a6";
+
+    ctx.fillStyle =
+        couleur;
+
+    ctx.fillRect(
+
+        m.x,
+
+        m.y,
+
+        largeur,
+
+        hauteur
+
+    );
+
+    ctx.strokeStyle =
+        "#000";
+
+    ctx.strokeRect(
+
+        m.x,
+
+        m.y,
+
+        largeur,
+
+        hauteur
+
+    );
+
+    let code =
+
+        m.libelle
+         .substring(0,4);
+
+    ctx.fillStyle =
+        "#ffffff";
+
+    ctx.font =
+        "bold 12px Arial";
+
+    ctx.textAlign =
+        "center";
+
+    ctx.fillText(
+
+        code,
+
+        m.x + largeur/2,
+
+        m.y + 16
+
+    );
+
+    ctx.textAlign =
+        "start";
+
+}
+function afficherMissions(){
+
+    if(
+        !intervention.missions
+    ){
+        return;
+    }
+
+    intervention.missions.forEach(
+
+        mission => {
+
+            dessinerMission(
+                mission
+            );
+
+        }
+
+    );
+
+}
+function afficherMissionSelectionnee(){
+
+    const libelleStatut = {
+
+        ordonne : "🟦 Ordonné",
+
+        encours : "🟨 En cours",
+
+        termine : "🟩 Terminé"
+
+    };
+
+    document.getElementById(
+        "missionSelectionnee"
+    ).innerHTML = `
+
+        <strong>
+
+            ${missionActive.libelle}
+
+        </strong>
+
+        <br>
+
+        Statut :
+
+        ${libelleStatut[
+            missionActive.statut
+        ]}
+
+    `;
+
+    document.getElementById(
+        "actionsMission"
+    ).style.display =
+        "block";
+
+    document.getElementById(
+        "actionsPicto"
+    ).style.display =
+        "none";
+
+}
+function changerStatutMission(){
+
+    if(!missionActive){
+        return;
+    }
+
+    switch(
+        missionActive.statut
+    ){
+
+        case "ordonne":
+
+            missionActive.statut =
+                "encours";
+
+            break;
+
+        case "encours":
+
+            missionActive.statut =
+                "termine";
+
+            break;
+
+        default:
+
+            missionActive.statut =
+                "ordonne";
+
+    }
+
+    sauvegarderIntervention();
+
+    afficherMissionSelectionnee();
+
+    redessinerCroix();
+
+}
+function annulerMission(){
+
+    missionActive = null;
+
+    document.getElementById(
+        "actionsMission"
+    ).style.display =
+        "none";
+
+    redessinerCroix();
+
+}
+function supprimerMission(){
+
+    if(!missionActive){
+        return;
+    }
+
+    intervention.missions =
+        intervention.missions.filter(
+            m => m !== missionActive
+        );
+
+    missionActive = null;
+
+    sauvegarderIntervention();
+
+    redessinerCroix();
+
+}
+function modifierMission(){
+
+    if(!missionActive){
+        return;
+    }
+
+    const nouveauLibelle =
+        prompt(
+            "Mission :",
+            missionActive.libelle
+        );
+
+    if(
+        nouveauLibelle
+    ){
+
+        missionActive.libelle =
+            nouveauLibelle;
+
+        sauvegarderIntervention();
+
+        afficherMissionSelectionnee();
+
+        redessinerCroix();
+
+    }
+
+}
+function deplacerMission(){
+
+    if(!missionActive){
+        return;
+    }
+
+    modeMission =
+        "deplacement";
+
+}
 afficherPictogrammes();
 
 console.log("croix.js chargé");

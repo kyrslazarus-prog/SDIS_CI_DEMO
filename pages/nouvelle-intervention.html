@@ -12,24 +12,43 @@
 
     <h1>Nouvelle intervention</h1>
 
-    <div class="formulaire-intervention">
-        <label>Type d'intervention</label>
-        <select 
-            id="typeIntervention"
-            class="select-intervention">
+    <h2>
+        Type d'intervention
+    </h2>
 
-            <option>Feu</option>
-            <option>Inondation</option>
-            <option>Sauvetage</option>
-            <option>Aide au portage</option>
-            <option>Ascenseur bloqué</option>
+    <div class="types-intervention">
 
-        </select>
+        <button
+            class="btn-type btn-feu"
+            onclick="creerIntervention('feu')">
+
+            🔥
+            <br>
+            FEU
+
+        </button>
+
+        <button
+            class="btn-type btn-inondation"
+            onclick="creerIntervention('inondation')">
+
+            💧
+            <br>
+            INONDATION
+
+        </button>
+
+        <button
+            class="btn-type btn-technique"
+            onclick="creerIntervention('technique')">
+
+            ⚙️
+            <br>
+            TECHNIQUE
+
+        </button>
+
     </div>
-
-    <button onclick="creerIntervention()">
-        Créer
-    </button>
 
 </div>
 

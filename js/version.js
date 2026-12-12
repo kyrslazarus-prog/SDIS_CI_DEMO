@@ -3,7 +3,7 @@
 // ====================================================
 
 const VERSION =
-    "0.8.0-beta";
+    "0.10.0-beta";
 
 const APP_NAME =
     "CI Assistant";
