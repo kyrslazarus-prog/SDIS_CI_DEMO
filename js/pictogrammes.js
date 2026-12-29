@@ -20,35 +20,40 @@ const PICTOGRAMMES = {
             code: "SAU",
             icone: "🛟",
             libelle: "Sauvetage",
-            descriptible: true
+            descriptible: true,
+            estProbleme: true
         },
 
         {
             code: "SEC",
             icone: "⚠️",
             libelle: "Zone à sécuriser",
-            descriptible: true
+            descriptible: true,
+            estProbleme: true
         },
 
         {
             code: "ELE",
             icone: "⚡",
             libelle: "Danger électrique",
-            descriptible: true
+            descriptible: true,
+            estProbleme: true
         },
 
         {
             code: "DAN",
             icone: "⛔",
             libelle: "Danger intervenants",
-            descriptible: true
+            descriptible: true,
+            estProbleme: true
         },
 
         {
             code: "R+X",
             icone: "🏢",
             libelle: "Niveau",
-            descriptible: false
+            descriptible: false,
+            estProbleme: false
         }
 
     ],
@@ -59,21 +64,24 @@ const PICTOGRAMMES = {
             code: "FEU",
             icone: "🔥",
             libelle: "Foyer principal",
-            descriptible: true
+            descriptible: true,
+            estProbleme: true
         },
 
         {
             code: "FUM",
             icone: "💨",
             libelle: "Fumées",
-            descriptible: true
+            descriptible: true,
+            estProbleme: true
         },
 
         {
             code: "DEV",
             icone: "↗️",
             libelle: "Développement",
-            descriptible: true
+            descriptible: true,
+            estProbleme: true
         }
 
     ],
@@ -84,14 +92,16 @@ const PICTOGRAMMES = {
             code: "EAU",
             icone: "💧",
             libelle: "Présence d'eau",
-            descriptible: true
+            descriptible: true,
+            estProbleme: true
         },
 
         {
             code: "DEV",
             icone: "↗️",
             libelle: "Développement",
-            descriptible: true
+            descriptible: true,
+            estProbleme: true
         }
 
     ]

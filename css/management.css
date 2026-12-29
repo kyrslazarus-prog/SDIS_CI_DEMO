@@ -1,0 +1,58 @@
+.checklist{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+    margin-top:25px;
+
+}
+
+.etape{
+
+    padding:15px;
+
+    font-size:1.1rem;
+
+    font-weight:bold;
+
+    border:none;
+
+    border-radius:8px;
+
+    cursor:pointer;
+}
+
+.non-commence{
+
+    background:#d6d6d6;
+
+    color:black;
+}
+
+.en-cours{
+
+    background:#fbc02d;
+
+    color:black;
+}
+
+.termine{
+
+    background:#4caf50;
+
+    color:white;
+}
+
+.progression{
+
+    margin-top:20px;
+
+    text-align:center;
+
+    font-weight:bold;
+
+    font-size:1.2rem;
+}

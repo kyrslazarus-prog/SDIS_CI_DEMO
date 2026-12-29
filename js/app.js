@@ -339,17 +339,16 @@ const badge =
                     Clôturer
 
                 </button>
+                <button
+                    data-id="${intervention.numero}"
+                    class="btnSupprimer">
+
+                    Supprimer
+
+                </button>                
                 `
                 :
                 `
-                <button
-                    data-id="${intervention.numero}"
-                    class="btnConsulter">
-
-                    Consulter
-
-                </button>
-
                 <button
                     data-id="${intervention.numero}"
                     class="btnPdf">
@@ -357,6 +356,13 @@ const badge =
                     PDF
 
                 </button>
+                <button
+                    data-id="${intervention.numero}"
+                    class="btnSupprimer">
+
+                    Supprimer
+
+                </button> 
                 `
             }
 
@@ -405,27 +411,65 @@ function supprimerIntervention(numero)
     );
     afficherInterventions();
 }
-function cloturerIntervention(numero){
-
-console.log(
-            "Bouton cliqué :",
-            event.target
-        );
+function cloturerIntervention(numero) {
 
     const interventions = chargerInterventions();
 
-    intervention = interventions.find(
-            x =>  Number(x.numero) === Number(numero)
+    const intervention = interventions.find(
+        x => Number(x.numero) === Number(numero)
     );
 
+    if (!intervention) {
+        alert("Intervention introuvable.");
+        return;
+    }
+
+    // La clôture concerne uniquement les interventions terminées
+    if (intervention.statut !== "terminee") {
+        alert("Seule une intervention terminée peut être clôturée.");
+        return;
+    }
+
+    // Sections obligatoires du Management
+    const sections = {
+        problemes: "Problèmes",
+        missions: "Missions",
+        contacts: "Contacts",
+        croquis: "Croquis",
+        observations: "Observations"
+    };
+
+    const validation = intervention.validation || {};
+
+    // Identifier les sections non validées
+    const sectionsManquantes = Object.entries(sections)
+        .filter(([cle]) => validation[cle] !== "termine")
+        .map(([, libelle]) => libelle);
+
+    if (sectionsManquantes.length > 0) {
+
+        alert(
+            "Impossible de clôturer cette intervention.\n\n" +
+            "Les sections suivantes doivent être validées :\n\n" +
+            sectionsManquantes.map(s => "- " + s).join("\n")
+        );
+
+        return;
+    }
+
+    // Confirmation avant clôture
+    if (!confirm(
+        "Toutes les sections sont validées.\n\n" +
+        "Voulez-vous clôturer définitivement cette intervention ?"
+    )) {
+        return;
+    }
+
+    // Clôturer l'intervention
     intervention.statut = "cloturee";
+    intervention.dateFermeture = new Date().toISOString();
 
-    intervention.dateFermeture =
-        new Date().toISOString();
-
-    sauvegarderInterventions(
-        interventions
-    );
+    sauvegarderInterventions(interventions);
 
     afficherInterventions();
 }
@@ -467,7 +511,7 @@ function ManagementIntervention(numero){
     );
 
     window.location.href =
-        "pages/croix-decisionnelle.html";
+        "pages/management.html";
 }
 function RapportIntervention(numero){
     const interventions =
