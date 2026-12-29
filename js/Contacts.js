@@ -158,9 +158,9 @@ function ajouterContact(){
         );
 
     contact.commentaireManuscrit =
-        canvas.toDataURL(
-            "image/png"
-        );
+        canvasContientDessin(canvas)
+            ? canvas.toDataURL("image/png")
+            : "";
 
     intervention.contacts.push(
         contact
@@ -286,6 +286,34 @@ function supprimerContact(id){
 
     afficherContacts();
 }
+function canvasContientDessin(canvas) {
 
+    const ctx = canvas.getContext("2d");
+
+    const pixels = ctx.getImageData(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    ).data;
+
+    // Vérifier si un pixel contient de l'encre
+    for (let i = 0; i < pixels.length; i += 4) {
+
+        const rouge = pixels[i];
+        const vert = pixels[i + 1];
+        const bleu = pixels[i + 2];
+        const alpha = pixels[i + 3];
+
+        if (
+            alpha > 0 &&
+            (rouge < 245 || vert < 245 || bleu < 245)
+        ) {
+            return true;
+        }
+    }
+
+    return false;
+}
 
 console.log("Contacts.js chargé");

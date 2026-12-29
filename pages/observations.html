@@ -1,67 +1,89 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>
-        Observations
-    </title>
+    <title>Observations</title>
 
-    <link
-        rel="stylesheet"
-        href="../css/main.css">
-
+    <link rel="stylesheet" href="../css/main.css">
 </head>
-
 <body>
 
-    <div class="container">
+<div class="container">
 
-        <h1>
-            Observations
-        </h1>
-
-        <p>
-            Observations générées à partir des pictogrammes
-            et de leurs descriptions.
-        </p>
-
-        <div id="observationsGenerées">
-
-            <p>
-                Aucune observation disponible.
-            </p>
-
-        </div>
-
-        <div class="actions">
-
-            <button
-                id="btnRegenerer"
-                class="btn">
-
-                Régénérer
-
-            </button>
-
-            <a
-                class="btn"
-                href="management.html">
-
-                Retour
-
-            </a>
-
-        </div>
-
+    <h1>Observations</h1>
+    <div
+        id="etatRevisionObservations"
+        class="etatRevision">
     </div>
 
-    <script src="../js/storage.js"></script>
-    <script src="../js/intervention.js"></script>
-    <script src="../js/observations.js"></script>
+    <h2>1. Constatations générales</h2>
+
+    <p>
+        Informations issues des problèmes enregistrés
+        pendant l'intervention.
+    </p>
+
+    <textarea
+        id="texteSourceProblemes"
+        rows="10"
+        readonly>
+    </textarea>
+
+    <button id="btnCopierProblemes" type="button">
+        Copier pour l'IA
+    </button>
+    <h3>Constatations finales</h3>
+
+    <p>
+        Collez ici le texte proposé par l'IA,
+        puis adaptez-le si nécessaire.
+    </p>
+
+    <textarea
+        id="constatations"
+        rows="10"
+        placeholder="Collez ou rédigez ici les constatations générales...">
+    </textarea>
+    <hr>
+
+    <h2>2. Difficultés rencontrées</h2>
+
+    <textarea
+        id="difficultes"
+        rows="5"
+        placeholder="Difficultés rencontrées pendant l'intervention...">
+    </textarea>
+
+    <hr>
+
+    <h2>3. Éléments importants</h2>
+
+    <textarea
+        id="elementsImportants"
+        rows="5"
+        placeholder="Informations importantes pour le rapport...">
+    </textarea>
+
+    <hr>
+    <div class="actionsObservations">
+        <button
+            id="btnValiderObservations"
+            type="button">
+            Valider les observations
+        </button>
+    </div>
+    <a class="btn" href="management.html">
+        Retour au Management
+    </a>
+
+</div>
+
+<script src="../js/intervention.js"></script>
+<script src="../js/storage.js"></script>
+<script src="../js/canvasUtils.js"></script>
+<script src="../js/observations.js"></script>
 
 </body>
-
 </html>

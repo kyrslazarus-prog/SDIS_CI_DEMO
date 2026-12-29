@@ -65,16 +65,6 @@ console.log(
  ************************************************************/
 let missionEnCreation = null;
 
-const COULEURS_MISSION = {
-
-    ordonne : "#3498db",
-
-    encours : "#f1c40f",
-
-    termine : "#27ae60"
-
-};
-
 document
     .getElementById(
         "btnAjouterMission"
@@ -561,26 +551,34 @@ function annulerSelectionPicto(){
 }
 function placerPictogramme(e){
 
-    if(missionEnCreation){
+    if (missionEnCreation) {
 
-        const pos =
-            getCanvasPosition(
-                canvas,
-                e
-            );
+        const pos = getCanvasPosition(canvas, e);
 
-        missionEnCreation.x =
-            pos.x;
+        // Identifiant unique de la mission
+        const idMission = crypto.randomUUID();
 
-        missionEnCreation.y =
-            pos.y;
+        // Date et heure de création
+        const dateCreation = new Date().toISOString();
+
+        missionEnCreation.id = idMission;
+
+        missionEnCreation.x = pos.x;
+        missionEnCreation.y = pos.y;
+
+        // Historique initial
+        missionEnCreation.historique = [
+            {
+                etat: "prepare",
+                date: dateCreation
+            }
+        ];
 
         intervention.missions.push(
             missionEnCreation
         );
 
-        missionEnCreation =
-            null;
+        missionEnCreation = null;
 
         sauvegarderIntervention();
 
@@ -686,6 +684,9 @@ function placerPictogramme(e){
 
         descriptible:
             pictogrammePaletteSelectionne.descriptible,
+            
+        estProbleme:
+            pictogrammePaletteSelectionne.estProbleme,
 
         description: 
             "",
@@ -1025,33 +1026,19 @@ function supprimerPictogrammeActif(){
         ).style.display =
         "none";
 }
-function creerMission(){
+function creerMission() {
 
-    const libelle =
-        prompt(
-            "Mission :"
-        );
+    const libelle = prompt("Mission :");
 
-    if(
-        !libelle
-    ){
+    if (!libelle || !libelle.trim()) {
         return;
     }
 
     missionEnCreation = {
-
         type: "mission",
-
-        libelle: libelle,
-
-        statut: "ordonne"
-
+        libelle: libelle.trim(),
+        statut: "prepare"
     };
-
-    alert(
-        "Cliquez dans la croix pour placer la mission."
-    );
-
 }
 function dessinerMission(m){
 
@@ -1059,13 +1046,7 @@ function dessinerMission(m){
 
     const hauteur = 24;
 
-    const couleur =
-
-        COULEURS_MISSION[
-            m.statut
-        ]
-
-        || "#95a5a6";
+    const couleur = MISSION_ETATS[m.statut].couleur || "#95a5a6";
 
     ctx.fillStyle =
         couleur;
@@ -1102,8 +1083,10 @@ function dessinerMission(m){
         m.libelle
          .substring(0,4);
 
-    ctx.fillStyle =
-        "#ffffff";
+        ctx.fillStyle =
+            m.statut === "prepare"
+                ? "#000000"
+                : "#ffffff";
 
     ctx.font =
         "bold 12px Arial";
@@ -1146,86 +1129,60 @@ function afficherMissions(){
     );
 
 }
-function afficherMissionSelectionnee(){
+function afficherMissionSelectionnee() {
 
-    const libelleStatut = {
-
-        ordonne : "🟦 Ordonné",
-
-        encours : "🟨 En cours",
-
-        termine : "🟩 Terminé"
-
-    };
+    const etat = MISSION_ETATS[missionActive.statut];
 
     document.getElementById(
         "missionSelectionnee"
     ).innerHTML = `
-
-        <strong>
-
-            ${missionActive.libelle}
-
-        </strong>
+        <strong>${missionActive.libelle}</strong>
 
         <br>
 
         Statut :
-
-        ${libelleStatut[
-            missionActive.statut
-        ]}
-
+        ${etat ? etat.libelle : "Inconnu"}
     `;
 
     document.getElementById(
         "actionsMission"
-    ).style.display =
-        "block";
+    ).style.display = "block";
 
     document.getElementById(
         "actionsPicto"
-    ).style.display =
-        "none";
-
+    ).style.display = "none";
 }
-function changerStatutMission(){
+function changerStatutMission() {
 
-    if(!missionActive){
+    if (!missionActive) {
         return;
     }
 
-    switch(
+    const etatSuivant = obtenirEtatMissionSuivant(
         missionActive.statut
-    ){
+    );
 
-        case "ordonne":
-
-            missionActive.statut =
-                "encours";
-
-            break;
-
-        case "encours":
-
-            missionActive.statut =
-                "termine";
-
-            break;
-
-        default:
-
-            missionActive.statut =
-                "ordonne";
-
+    if (!etatSuivant) {
+        return;
     }
 
+    // Initialiser l'historique si nécessaire
+    if (!Array.isArray(missionActive.historique)) {
+        missionActive.historique = [];
+    }
+
+    // Enregistrer le nouvel état
+    missionActive.historique.push({
+        etat: etatSuivant.id,
+        date: new Date().toISOString()
+    });
+
+    // Mettre à jour le statut actuel
+    missionActive.statut = etatSuivant.id;
+
     sauvegarderIntervention();
-
     afficherMissionSelectionnee();
-
     redessinerCroix();
-
 }
 function annulerMission(){
 

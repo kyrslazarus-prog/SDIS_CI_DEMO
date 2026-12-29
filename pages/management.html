@@ -1,40 +1,109 @@
-<h1>
-    Management
-</h1>
+<!DOCTYPE html>
+<html lang="fr">
 
-<p>
-    Outils d'analyse et de rédaction
-    après l'intervention.
-</p>
+<head>
 
-<div class="actions">
+    <meta charset="UTF-8">
 
-    <a class="btn"
-       href="observations.html">
+    <title>
+        Management
+    </title>
 
-        Observations
+    <link
+        rel="stylesheet"
+        href="../css/main.css">
 
-    </a>
+    <link
+        rel="stylesheet"
+        href="../css/management.css">
 
-    <a class="btn"
-       href="#">
+</head>
 
-        Actions
+<body>
 
-    </a>
+<div class="container">
 
-    <a class="btn"
-       href="#">
+    <h1>
+        Finalisation de l'intervention
+    </h1>
 
-        Synthèse
+    <h2 id="typeIntervention"></h2>
 
-    </a>
+    <div class="checklist">
 
-    <a class="btn"
-       href="../index.html">
+        <button
+            id="btnProblemes"
+            class="etape non-commence">
 
-        Retour
+            Problèmes
 
-    </a>
+        </button>
+
+        <button
+            id="btnMissions"
+            class="etape non-commence">
+
+            Missions
+
+        </button>
+
+        <button
+            id="btnContacts"
+            class="etape non-commence">
+
+            Contacts
+
+        </button>
+
+        <button
+            id="btnCroquis"
+            class="etape non-commence">
+
+            Croquis
+
+        </button>
+
+        <button
+            id="btnObservations"
+            class="etape non-commence">
+
+            Observations
+
+        </button>
+
+    </div>
+
+    <div class="progression">
+
+        Progression :
+        <span id="pourcentage">
+
+            0%
+
+        </span>
+
+    </div>
+
+    <hr>
+
+    <div class="actions">
+
+        <a
+            class="btn"
+            href="../index.html">
+
+            Retour
+
+        </a>
+
+    </div>
 
 </div>
+
+<script src="../js/intervention.js"></script>
+<script src="../js/storage.js"></script>
+<script src="../js/management.js"></script>
+
+</body>
+
+</html>

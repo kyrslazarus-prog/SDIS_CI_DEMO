@@ -19,6 +19,8 @@ let intervention = {
 };
 
 
+
+
 function creerNouvelleIntervention(type){
     return {
 
@@ -38,6 +40,20 @@ function creerNouvelleIntervention(type){
 
         missions: [],
 
+        validation : {
+
+            problemes : "nonCommence",
+
+            missions : "nonCommence",
+
+            contacts : "nonCommence",
+
+            croquis : "nonCommence",
+
+            observations : "nonCommence"
+
+        },
+        
         priorites: {
 
             nord: "?",

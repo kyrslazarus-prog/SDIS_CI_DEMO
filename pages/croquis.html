@@ -16,7 +16,15 @@
     <h1 id="titreCroquis">
         Croquis
     </h1>
-
+    
+    <div
+        id="etatRevisionCroquis"
+        class="etatRevision"
+        hidden>
+    </div>
+    <div id="infoCroquisAbsent" class="infoCroquis" hidden>
+        Aucun croquis enregistré pour cette intervention.
+    </div>
     <canvas
         id="croquisCanvas"
         width="1000"
@@ -26,14 +34,22 @@
     <br><br>
 
     <button
+        id="btnEffacerCroquis"
         type="button"
         onclick="effacerCroquis()">
 
         Effacer
 
     </button>
+    <button
+        id="btnValiderCroquis"
+        type="button"
+        hidden>
+        Valider le croquis
+    </button>
 
     <a
+        id="btnRetourCroquis" 
         class="btn"
         href="croix-decisionnelle.html">
 
